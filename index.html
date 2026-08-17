@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A.T. Praveen — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B0E14;
+    --surface: #12161F;
+    --surface-2: #171C27;
+    --line: #232A38;
+    --text: #E8EAED;
+    --muted: #8891A3;
+    --amber: #F2B705;
+    --teal: #4FD1C5;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  ::selection{ background:var(--amber); color:#0B0E14; }
+
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 32px; }
+
+  /* ---------- utility ---------- */
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--amber);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px; height:1px;
+    background:var(--amber);
+    display:inline-block;
+  }
+  h2.section-title{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(28px,4vw,42px);
+    letter-spacing:-0.01em;
+    margin-bottom:48px;
+    max-width:640px;
+  }
+
+  section{ padding:110px 0; border-bottom:1px solid var(--line); }
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0;
+    z-index:100;
+    backdrop-filter:blur(10px);
+    background:rgba(11,14,20,0.75);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px;
+  }
+  .logo{
+    font-family:var(--font-mono);
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:.02em;
+  }
+  .logo span{ color:var(--amber); }
+  .nav-links{ display:flex; gap:36px; }
+  .nav-links a{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--muted);
+    letter-spacing:.03em;
+    transition:color .2s ease;
+    position:relative;
+  }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-cta{
+    font-family:var(--font-mono);
+    font-size:13px;
+    padding:9px 18px;
+    border:1px solid var(--amber);
+    color:var(--amber);
+    border-radius:2px;
+    transition:all .2s ease;
+  }
+  .nav-cta:hover{ background:var(--amber); color:#0B0E14; }
+  .nav-toggle{ display:none; background:none; border:none; color:var(--text); font-size:22px; cursor:pointer; }
+
+  /* ---------- hero ---------- */
+  #hero{
+    min-height:100vh;
+    display:flex; align-items:center;
+    padding-top:72px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:60px;
+    align-items:center;
+    width:100%;
+  }
+  .hero-kicker{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--teal);
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    margin-bottom:22px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 0 4px rgba(79,209,197,0.15);
+    animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:1; } 50%{ opacity:.4; }
+  }
+  h1.hero-title{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(40px,6vw,68px);
+    line-height:1.02;
+    letter-spacing:-0.02em;
+    margin-bottom:24px;
+  }
+  h1.hero-title .accent{ color:var(--amber); }
+  .hero-sub{
+    font-size:17px;
+    color:var(--muted);
+    max-width:520px;
+    margin-bottom:38px;
+  }
+  .hero-actions{ display:flex; gap:16px; margin-bottom:56px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--font-mono);
+    font-size:13px;
+    padding:14px 26px;
+    border-radius:2px;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:all .2s ease;
+    letter-spacing:.02em;
+  }
+  .btn-primary{ background:var(--amber); color:#0B0E14; }
+  .btn-primary:hover{ background:#ffca1f; transform:translateY(-2px); }
+  .btn-ghost{ border:1px solid var(--line); color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--muted); transform:translateY(-2px); }
+
+  .hero-stats{
+    display:flex; gap:40px;
+    padding-top:32px;
+    border-top:1px solid var(--line);
+  }
+  .hero-stat .num{
+    font-family:var(--font-mono);
+    font-size:26px; font-weight:600; color:var(--amber);
+  }
+  .hero-stat .label{
+    font-size:12px; color:var(--muted); margin-top:4px;
+  }
+
+  /* hero visual: animated line chart card */
+  .hero-visual{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:22px;
+    position:relative;
+  }
+  .hero-visual-head{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:18px;
+  }
+  .hero-visual-head .title{
+    font-family:var(--font-mono); font-size:12px; color:var(--muted); letter-spacing:.05em;
+  }
+  .hero-visual-head .badges{ display:flex; gap:6px; }
+  .hero-visual-head .badges span{
+    width:8px; height:8px; border-radius:50%; background:var(--line);
+  }
+  svg.chart{ width:100%; height:170px; display:block; }
+  .chart-line{
+    fill:none; stroke:var(--amber); stroke-width:2.2;
+    stroke-dasharray:520; stroke-dashoffset:520;
+    animation:draw 2.4s ease forwards .3s;
+  }
+  .chart-line-2{
+    fill:none; stroke:var(--teal); stroke-width:2; opacity:.55;
+    stroke-dasharray:520; stroke-dashoffset:520;
+    animation:draw 2.4s ease forwards .7s;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  .chart-fill{ fill:url(#gradFill); opacity:0; animation:fadein 1s ease forwards 1.6s; }
+  @keyframes fadein{ to{ opacity:1; } }
+  .hero-visual-foot{
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:10px; margin-top:16px;
+  }
+  .mini-kpi{
+    border:1px solid var(--line); border-radius:4px; padding:10px 12px;
+  }
+  .mini-kpi .v{ font-family:var(--font-mono); font-size:16px; color:var(--text); }
+  .mini-kpi .k{ font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; margin-top:2px; }
+
+  /* ---------- about ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px;
+  }
+  .about-text p{ color:var(--muted); font-size:16px; margin-bottom:18px; }
+  .about-text strong{ color:var(--text); font-weight:600; }
+  .about-side{
+    font-family:var(--font-mono);
+    font-size:13px;
+    border-left:1px solid var(--line);
+    padding-left:28px;
+  }
+  .about-side .row{
+    display:flex; justify-content:space-between;
+    padding:14px 0; border-bottom:1px solid var(--line);
+    color:var(--muted);
+  }
+  .about-side .row span:last-child{ color:var(--text); }
+
+  /* ---------- what I do ---------- */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .service-card{
+    background:var(--bg); padding:34px 28px;
+    transition:background .25s ease;
+  }
+  .service-card:hover{ background:var(--surface); }
+  .service-card .icon{
+    font-family:var(--font-mono); font-size:12px; color:var(--amber);
+    letter-spacing:.05em; margin-bottom:20px; display:block;
+  }
+  .service-card h3{
+    font-family:var(--font-display); font-size:19px; font-weight:600; margin-bottom:10px;
+  }
+  .service-card p{ font-size:14px; color:var(--muted); }
+
+  /* ---------- skills ---------- */
+  .skills-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:28px;
+  }
+  .skill-block{
+    background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:26px;
+  }
+  .skill-block .head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:18px;
+  }
+  .skill-block h3{ font-family:var(--font-display); font-size:18px; font-weight:600; }
+  .skill-block .count{ font-family:var(--font-mono); font-size:12px; color:var(--muted); }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-family:var(--font-mono); font-size:12px;
+    padding:6px 12px; border:1px solid var(--line); border-radius:20px;
+    color:var(--muted);
+  }
+
+  /* ---------- projects ---------- */
+  .projects-grid{ display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); }
+  .project-row{
+    background:var(--bg);
+    display:grid; grid-template-columns:70px 1.3fr 1fr;
+    gap:30px; padding:36px 28px; align-items:start;
+    transition:background .25s ease;
+  }
+  .project-row:hover{ background:var(--surface); }
+  .project-row .idx{
+    font-family:var(--font-mono); font-size:13px; color:var(--muted); padding-top:4px;
+  }
+  .project-row h3{ font-family:var(--font-display); font-size:22px; font-weight:600; margin-bottom:10px; }
+  .project-row .stack{
+    font-family:var(--font-mono); font-size:11px; color:var(--teal);
+    text-transform:uppercase; letter-spacing:.05em; margin-bottom:14px; display:block;
+  }
+  .project-row p{ color:var(--muted); font-size:14.5px; }
+  .project-result{
+    border-left:2px solid var(--amber); padding-left:16px;
+  }
+  .project-result .r-label{
+    font-family:var(--font-mono); font-size:11px; color:var(--amber);
+    text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px;
+  }
+  .project-result .r-value{
+    font-family:var(--font-display); font-size:15px; color:var(--text);
+  }
+
+  /* ---------- experience ---------- */
+  .timeline{ position:relative; padding-left:36px; }
+  .timeline::before{
+    content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:var(--line);
+  }
+  .tl-item{ position:relative; padding-bottom:48px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:""; position:absolute; left:-36px; top:4px;
+    width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--amber);
+  }
+  .tl-item .role{ font-family:var(--font-display); font-size:20px; font-weight:600; margin-bottom:4px; }
+  .tl-item .org{ font-family:var(--font-mono); font-size:13px; color:var(--teal); margin-bottom:4px; }
+  .tl-item .period{ font-family:var(--font-mono); font-size:12px; color:var(--muted); margin-bottom:14px; }
+  .tl-item p{ color:var(--muted); font-size:14.5px; max-width:640px; }
+
+  /* ---------- education + certs ---------- */
+  .split-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; }
+  .ed-item{ padding:20px 0; border-bottom:1px solid var(--line); }
+  .ed-item:last-child{ border-bottom:none; }
+  .ed-item .deg{ font-family:var(--font-display); font-size:17px; font-weight:600; margin-bottom:4px; }
+  .ed-item .school{ font-size:14px; color:var(--muted); }
+  .ed-item .yr{ font-family:var(--font-mono); font-size:12px; color:var(--amber); margin-top:6px; }
+  .cert-item{
+    display:flex; gap:14px; padding:18px 0; border-bottom:1px solid var(--line); align-items:flex-start;
+  }
+  .cert-item:last-child{ border-bottom:none; }
+  .cert-item .mark{ font-family:var(--font-mono); color:var(--teal); font-size:13px; }
+  .cert-item .name{ font-family:var(--font-display); font-size:15.5px; font-weight:500; }
+  .cert-item .org{ font-size:13px; color:var(--muted); margin-top:2px; }
+
+  /* ---------- approach ---------- */
+  .approach-track{
+    display:grid; grid-template-columns:repeat(5,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .ap-step{ background:var(--bg); padding:30px 22px; }
+  .ap-step .n{
+    font-family:var(--font-mono); font-size:26px; color:var(--line); font-weight:600; margin-bottom:14px;
+    transition:color .2s ease;
+  }
+  .ap-step:hover .n{ color:var(--amber); }
+  .ap-step h4{ font-family:var(--font-display); font-size:16px; font-weight:600; margin-bottom:8px; }
+  .ap-step p{ font-size:13px; color:var(--muted); }
+
+  /* ---------- contact ---------- */
+  #contact{ border-bottom:none; padding-bottom:90px; }
+  .contact-inner{ text-align:center; max-width:640px; margin:0 auto; }
+  .contact-inner h2{
+    font-family:var(--font-display); font-size:clamp(30px,4.5vw,46px); font-weight:600;
+    letter-spacing:-0.01em; margin-bottom:18px;
+  }
+  .contact-inner > p{ color:var(--muted); margin-bottom:44px; font-size:16px; }
+  .contact-links{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-bottom:60px; }
+  .contact-links a{
+    font-family:var(--font-mono); font-size:13px;
+    border:1px solid var(--line); padding:14px 22px; border-radius:2px;
+    display:flex; align-items:center; gap:10px;
+    transition:all .2s ease;
+  }
+  .contact-links a:hover{ border-color:var(--amber); color:var(--amber); transform:translateY(-2px); }
+  .contact-badge{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--font-mono); font-size:12px; color:var(--muted);
+    border:1px solid var(--line); padding:10px 18px; border-radius:20px;
+  }
+
+  footer{
+    text-align:center; padding:26px 0; font-family:var(--font-mono);
+    font-size:12px; color:var(--muted);
+  }
+  footer span{ color:var(--amber); }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .about-grid{ grid-template-columns:1fr; gap:40px; }
+    .about-side{ border-left:none; border-top:1px solid var(--line); padding-left:0; padding-top:24px; }
+    .services-grid{ grid-template-columns:1fr; }
+    .skills-grid{ grid-template-columns:1fr; }
+    .project-row{ grid-template-columns:1fr; gap:14px; }
+    .split-grid{ grid-template-columns:1fr; gap:0; }
+    .approach-track{ grid-template-columns:1fr; }
+    .nav-links{
+      position:absolute; top:72px; left:0; right:0;
+      background:var(--bg); border-bottom:1px solid var(--line);
+      flex-direction:column; padding:20px 32px; gap:20px;
+      display:none;
+    }
+    .nav-links.open{ display:flex; }
+    .nav-toggle{ display:block; }
+    .hero-stats{ flex-wrap:wrap; row-gap:20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#hero" class="logo">AT<span>.</span>PRAVEEN</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Let's Talk</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-kicker"><span class="dot"></span>Available for Data Analyst / BI Analyst roles — Chennai</div>
+      <h1 class="hero-title">Turning raw data into <span class="accent">decisions</span> that matter.</h1>
+      <p class="hero-sub">I'm A.T. Praveen, a Data Analyst working across SQL, Power BI, Excel and Tableau — building dashboards and reports that help teams see what the numbers actually mean.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View My Projects →</a>
+        <a href="#" class="btn btn-ghost">Download Resume</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">30%</div><div class="label">Reporting effort cut<br>HR Analytics</div></div>
+        <div class="hero-stat"><div class="num">70%</div><div class="label">Revenue from top 20%<br>Customer Segmentation</div></div>
+        <div class="hero-stat"><div class="num">95%+</div><div class="label">Data accuracy<br>maintained</div></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-visual-head">
+        <span class="title">REVENUE_TREND.QUERY</span>
+        <div class="badges"><span></span><span></span><span></span></div>
+      </div>
+      <svg class="chart" viewBox="0 0 400 170" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="gradFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F2B705" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#F2B705" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path class="chart-fill" d="M0,130 L30,110 L70,120 L110,80 L150,95 L190,55 L230,70 L270,40 L310,50 L350,20 L400,30 L400,170 L0,170 Z"/>
+        <path class="chart-line" d="M0,130 L30,110 L70,120 L110,80 L150,95 L190,55 L230,70 L270,40 L310,50 L350,20 L400,30"/>
+        <path class="chart-line-2" d="M0,150 L40,140 L80,145 L120,120 L160,128 L200,105 L240,112 L280,90 L320,98 L360,75 L400,82"/>
+      </svg>
+      <div class="hero-visual-foot">
+        <div class="mini-kpi"><div class="v">SQL</div><div class="k">Extraction</div></div>
+        <div class="mini-kpi"><div class="v">DAX</div><div class="k">Modeling</div></div>
+        <div class="mini-kpi"><div class="v">BI</div><div class="k">Delivery</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow">About</div>
+      <h2 class="section-title">From business fundamentals to business intelligence.</h2>
+    </div>
+    <div>
+      <div class="about-text">
+        <p>Hello! I'm <strong>A.T. Praveen</strong>, a Data Analyst with a business background in <strong>B.Com and MBA</strong> and practical experience in data analytics and reporting.</p>
+        <p>I enjoy working with data to discover trends, identify patterns, build dashboards, and communicate insights in a simple and meaningful way. My core expertise includes <strong>SQL, Power BI, Excel, Tableau, Power Query, and DAX</strong>.</p>
+        <p>I've worked on projects spanning <strong>HR Analytics, Customer Segmentation, and Sales Performance Analysis</strong> — using data and technology to help organizations make better, data-driven decisions.</p>
+      </div>
+      <div class="about-side">
+        <div class="row"><span>Based in</span><span>Chennai, India</span></div>
+        <div class="row"><span>Education</span><span>MBA, B.Com</span></div>
+        <div class="row"><span>Focus</span><span>SQL · Power BI · Excel</span></div>
+        <div class="row"><span>Status</span><span>Open to opportunities</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT I DO -->
+<section id="services">
+  <div class="wrap">
+    <div class="eyebrow">What I Do</div>
+    <h2 class="section-title">Five ways I turn a spreadsheet into a decision.</h2>
+  </div>
+  <div class="wrap" style="padding:0 32px;">
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="icon">01 / DATA ANALYSIS</span>
+        <h3>Data Analysis</h3>
+        <p>Analyze datasets to identify trends, patterns, opportunities, and business insights.</p>
+      </div>
+      <div class="service-card">
+        <span class="icon">02 / DASHBOARDS</span>
+        <h3>Power BI Dashboards</h3>
+        <p>Create interactive dashboards with KPIs, charts, filters, and business-focused visualizations.</p>
+      </div>
+      <div class="service-card">
+        <span class="icon">03 / SQL</span>
+        <h3>SQL Analysis</h3>
+        <p>Extract, transform, and analyze data using joins, CTEs, subqueries, window functions, and aggregations.</p>
+      </div>
+      <div class="service-card">
+        <span class="icon">04 / EXCEL</span>
+        <h3>Excel Reporting</h3>
+        <p>Build reports using Pivot Tables, XLOOKUP/VLOOKUP, Power Query, charts, and conditional formatting.</p>
+      </div>
+      <div class="service-card">
+        <span class="icon">05 / BI</span>
+        <h3>Business Intelligence</h3>
+        <p>Transform raw data into meaningful reports and visualizations that help stakeholders understand performance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">Technical Skills</div>
+    <h2 class="section-title">The toolkit behind every dashboard.</h2>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <div class="head"><h3>SQL</h3><span class="count">05 skills</span></div>
+        <div class="tag-row">
+          <span class="tag">Joins</span><span class="tag">CTEs</span><span class="tag">Subqueries</span>
+          <span class="tag">Window Functions</span><span class="tag">Aggregate Functions</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="head"><h3>Power BI</h3><span class="count">06 skills</span></div>
+        <div class="tag-row">
+          <span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">Data Modeling</span>
+          <span class="tag">KPI Dashboards</span><span class="tag">Data Visualization</span><span class="tag">Report Publishing</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="head"><h3>Excel</h3><span class="count">06 skills</span></div>
+        <div class="tag-row">
+          <span class="tag">Pivot Tables</span><span class="tag">XLOOKUP</span><span class="tag">VLOOKUP</span>
+          <span class="tag">Power Query</span><span class="tag">Charts</span><span class="tag">Conditional Formatting</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="head"><h3>Tableau &amp; Other</h3><span class="count">06 skills</span></div>
+        <div class="tag-row">
+          <span class="tag">Interactive Dashboards</span><span class="tag">Calculated Fields</span><span class="tag">Data Blending</span>
+          <span class="tag">MS Word</span><span class="tag">MS PowerPoint</span><span class="tag">MIS Reporting</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">Featured Projects</div>
+    <h2 class="section-title">Three problems, three dashboards, three answers.</h2>
+  </div>
+  <div class="wrap" style="padding:0 32px;">
+    <div class="projects-grid">
+      <div class="project-row">
+        <div class="idx">01</div>
+        <div>
+          <span class="stack">Power BI · DAX · Data Visualization</span>
+          <h3>HR Analytics Dashboard</h3>
+          <p>Developed an interactive HR dashboard to monitor hiring, employee attrition, and diversity metrics — using Power BI visualizations and DAX-based KPIs to make HR information easier to monitor and understand.</p>
+        </div>
+        <div class="project-result">
+          <div class="r-label">Result</div>
+          <div class="r-value">Reduced manual reporting effort by ~30%</div>
+        </div>
+      </div>
+
+      <div class="project-row">
+        <div class="idx">02</div>
+        <div>
+          <span class="stack">SQL · Power BI</span>
+          <h3>Customer Segmentation</h3>
+          <p>Analyzed customer data to understand revenue contribution and identify high-value customer segments, using SQL analysis and Power BI visualizations to examine revenue patterns.</p>
+        </div>
+        <div class="project-result">
+          <div class="r-label">Key Insight</div>
+          <div class="r-value">Top 20% of customers drive ~70% of revenue</div>
+        </div>
+      </div>
+
+      <div class="project-row">
+        <div class="idx">03</div>
+        <div>
+          <span class="stack">Power BI · Excel</span>
+          <h3>Sales Performance Analysis</h3>
+          <p>Created a sales performance dashboard to analyze regional sales, revenue trends, and product-level performance — supporting sales planning and forecasting.</p>
+        </div>
+        <div class="project-result">
+          <div class="r-label">Outcome</div>
+          <div class="r-value">Clear, single view of sales performance</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">Experience</div>
+    <h2 class="section-title">Where I learned to trust the numbers.</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="role">Data Entry Operator</div>
+        <div class="org">Classic Textiles</div>
+        <div class="period">June 2023 – November 2024</div>
+        <p>Processed high-volume transactional data while maintaining 95%+ accuracy. Prepared weekly Excel reports used by management for stock and sales tracking, and standardized reporting formats across teams. This built strong skills in data accuracy, Excel reporting, and business data management.</p>
+      </div>
+      <div class="tl-item">
+        <div class="role">Data Analytics Intern</div>
+        <div class="org">Rebix</div>
+        <div class="period">Internship</div>
+        <p>Worked with SQL, Excel, and Power BI to support business reporting requirements. Built KPI dashboards and visual reports to help teams understand data and support team-level decision-making.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION + CERTS -->
+<section id="education">
+  <div class="wrap split-grid">
+    <div>
+      <div class="eyebrow">Education</div>
+      <h2 class="section-title" style="margin-bottom:24px;">Academic background.</h2>
+      <div class="ed-item">
+        <div class="deg">Master of Business Administration — MBA</div>
+        <div class="school">Seshachala Degree College</div>
+        <div class="yr">2023 – 2025</div>
+      </div>
+      <div class="ed-item">
+        <div class="deg">Bachelor of Commerce — B.Com</div>
+        <div class="school">Sri Ramana Degree College</div>
+        <div class="yr">2020 – 2023</div>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow">Certifications</div>
+      <h2 class="section-title" style="margin-bottom:24px;">Verified skills.</h2>
+      <div class="cert-item">
+        <span class="mark">✓</span>
+        <div>
+          <div class="name">Certified Data Analyst</div>
+          <div class="org">Datamites</div>
+        </div>
+      </div>
+      <div class="cert-item">
+        <span class="mark">✓</span>
+        <div>
+          <div class="name">Data Analytics Internship Certification</div>
+          <div class="org">Rebix</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach">
+  <div class="wrap">
+    <div class="eyebrow">My Approach</div>
+    <h2 class="section-title">Every project runs through the same five gates.</h2>
+  </div>
+  <div class="wrap" style="padding:0 32px;">
+    <div class="approach-track">
+      <div class="ap-step">
+        <div class="n">01</div>
+        <h4>Understand</h4>
+        <p>I first understand the business problem and identify what the data needs to answer.</p>
+      </div>
+      <div class="ap-step">
+        <div class="n">02</div>
+        <h4>Clean</h4>
+        <p>I prepare and clean the data using tools such as SQL, Excel, and Power Query.</p>
+      </div>
+      <div class="ap-step">
+        <div class="n">03</div>
+        <h4>Analyze</h4>
+        <p>I explore the data to identify trends, patterns, relationships, and important KPIs.</p>
+      </div>
+      <div class="ap-step">
+        <div class="n">04</div>
+        <h4>Visualize</h4>
+        <p>I transform the analysis into interactive dashboards and clear visualizations.</p>
+      </div>
+      <div class="ap-step">
+        <div class="n">05</div>
+        <h4>Communicate</h4>
+        <p>I present the key findings simply, so data can support better decisions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap contact-inner">
+    <div class="eyebrow" style="justify-content:center;">Let's Connect</div>
+    <h2>Interested in working together?</h2>
+    <p>Open to Data Analyst and BI Analyst opportunities in Chennai — happy to talk about a role, a project, or just data.</p>
+    <div class="contact-links">
+      <a href="mailto:praveen2001at17@gmail.com">✉ praveen2001at17@gmail.com</a>
+      <a href="tel:+919391374764">☎ +91 93913 74764</a>
+      <a href="https://linkedin.com/in/praveen-at-682571327" target="_blank" rel="noopener">in linkedin.com/in/praveen-at-682571327</a>
+    </div>
+    <div class="contact-badge"><span class="dot" style="background:var(--teal); box-shadow:0 0 0 4px rgba(79,209,197,0.15);"></span>Open to Data Analyst / BI Analyst roles — Chennai</div>
+  </div>
+</section>
+
+<footer>
+  © 2026 A.T. Praveen — Built with data and <span>curiosity</span>.
+</footer>
+
+<script>
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('section > .wrap, .service-card, .project-row, .ap-step, .skill-block');
+  revealEls.forEach(el => { el.style.opacity = 0; el.style.transform = 'translateY(16px)'; el.style.transition = 'opacity .6s ease, transform .6s ease'; });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = 1;
+        entry.target.style.transform = 'translateY(0)';
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
